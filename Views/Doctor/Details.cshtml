@@ -1,0 +1,109 @@
+@model HospSanV.Models.Doctor
+
+@{
+    ViewData["Title"] = "Detalles del Doctor";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4 mb-4">
+        <div class="card-header bg-primary text-white text-center rounded-top-4">
+            <h4 class="mb-0"><i class="bi bi-person-badge me-2"></i> Detalles del Doctor</h4>
+        </div>
+        <div class="card-body px-4 py-5">
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-semibold text-secondary">🆔 ID</div>
+                <div class="col-sm-8">@Model.Id</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-semibold text-secondary">👤 Nombres</div>
+                <div class="col-sm-8">@Model.Names</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-semibold text-secondary">👥 Apellidos</div>
+                <div class="col-sm-8">@Model.LastNames</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-semibold text-secondary">📄 Documento</div>
+                <div class="col-sm-8">@Model.Document</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-semibold text-secondary"> Especialidad</div>
+                <div class="col-sm-8">@Model.Speciality</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-semibold text-secondary">📞 Teléfono</div>
+                <div class="col-sm-8">@Model.Phone</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-semibold text-secondary">📧 Correo</div>
+                <div class="col-sm-8">@Model.Email</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctor's Appointments -->
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-header bg-secondary text-white fw-bold">
+            <i class="bi bi-clipboard-check me-2"></i> Citas del doctor
+        </div>
+        <div class="card-body">
+            @if (Model.Appointments == null || !Model.Appointments.Any())
+            {
+                <p>Aún no hay citas para este doctor.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle text-center">
+                        <thead class="table-dark">
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Médico</th>
+                            <th>Especialidad</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var a in Model.Appointments)
+                        {
+                            var DateH = a.DateHour.ToLocalTime();
+                            <tr>
+                                <td>@DateH.ToString("d")</td>
+                                <td>@DateH.ToString("h:mm:ss tt")</td>
+                                <td>@a.Doctor.FullName</td>
+                                <td>@a.Doctor.Speciality</td>
+                                <td>
+                                    <span class="badge bg-@getStatus(a.Status)">
+                                        @a.Status
+                                    </span>
+                                </td>
+                                <td>
+                                    <a asp-controller="Appointment" asp-action="Atend" asp-route-id="@a.Id"
+                                       class="btn btn-sm btn-outline-success rounded-pill px-3 badge @(a.Status == "Activa" ? "active" : "disabled")">
+                                        <i class="bi bi-plus-circle me-1"></i> Atendida
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+@functions
+{
+    string getStatus(string status)
+    {
+        return status switch
+        {
+            "Activa" => "success",
+            "Cancelada" => "danger",
+            "Atendida" => "primary",
+            _ => "secondary"
+        };
+    }
+}

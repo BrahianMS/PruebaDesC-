@@ -1,0 +1,161 @@
+@model IEnumerable<HospSanV.Models.Doctor>
+
+<!-- Button for modal and filter -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <button class="btn btn-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#modalNewDoctor">
+        <i class="bi bi-person-plus me-2"></i> Nuevo Doctor
+    </button>
+    
+    <!-- Filtro por especialidad -->
+    <div class="d-flex align-items-center gap-2">
+        <label class="form-label fw-semibold mb-0">Filtrar por especialidad:</label>
+        <form method="get" asp-controller="Doctor" asp-action="Index" class="d-flex gap-2">
+            <select name="speciality" class="form-select rounded-pill" onchange="this.form.submit()">
+                <option value="">Todas las especialidades</option>
+                <option value="General" selected="@(ViewBag.SelectedSpeciality == "General")">Medicina General</option>
+                <option value="Cardiología" selected="@(ViewBag.SelectedSpeciality == "Cardiología")">Cardiología</option>
+                <option value="Dermatología" selected="@(ViewBag.SelectedSpeciality == "Dermatología")">Dermatología</option>
+                <option value="Pediatría" selected="@(ViewBag.SelectedSpeciality == "Pediatría")">Pediatría</option>
+            </select>
+            @if (!string.IsNullOrEmpty(ViewBag.SelectedSpeciality))
+            {
+                <a asp-controller="Doctor" asp-action="Index" class="btn btn-outline-secondary rounded-pill">
+                    <i class="bi bi-x-circle me-1"></i> Limpiar
+                </a>
+            }
+        </form>
+    </div>
+</div>
+
+<!-- Modal with form -->
+<div class="modal fade" id="modalNewDoctor" tabindex="-1" aria-labelledby="modalNewDoctorLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title fw-bold" id="modalNewDoctorLabel">
+                    <i class="bi bi-person-badge me-2"></i> Registro de Doctor
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <form asp-controller="Doctor" asp-action="Create" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Nombres</label>
+                            <input type="text" name="Names" class="form-control rounded-pill" placeholder="Ingrese nombres">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Apellidos</label>
+                            <input type="text" name="LastNames" class="form-control rounded-pill" placeholder="Ingrese apellidos">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Número de documento</label>
+                            <input type="number" name="Document" class="form-control rounded-pill" placeholder="Ingrese número de documento">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Especialidad</label>
+                            <select name="Speciality" class="form-control">
+                                <option value="">-- Seleccione --</option>
+                                <option value="General">Medicina General</option>
+                                <option value="Cardiología">Cardiología</option>
+                                <option value="Dermatología">Dermatología</option>
+                                <option value="Pediatría">Pediatría</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Número de Teléfono</label>
+                            <input type="text" name="Phone" class="form-control rounded-pill" placeholder="Ingrese número de teléfono">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Correo Electrónico</label>
+                            <input type="email" name="Email" class="form-control rounded-pill" placeholder="Ingrese correo electrónico">
+                        </div>
+                        <input type="hidden" name="Status" value="Activo">
+                    </div>
+                    <div class="d-grid mt-4">
+                        <button class="btn btn-success rounded-pill" type="submit">
+                            <i class="bi bi-save me-2"></i> Guardar Información
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Doctors table -->
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-header bg-secondary text-white fw-bold d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-person-lines-fill me-2"></i> Lista de Doctores</span>
+        <span class="badge bg-light text-dark px-3">@Model.Count() doctores</span>
+    </div>
+    <div class="card-body">
+        @if (TempData["message"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i> @TempData["message"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }@if (TempData["error"] != null)
+         {
+             <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                 <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["error"]
+                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+             </div>
+         }
+        
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Documento</th>
+                        <th>Edad</th>
+                        <th>Teléfono</th>
+                        <th>Correo</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var doctor in Model)
+                    {
+                        <tr>
+                            <td>@doctor.Id</td>
+                            <td>@doctor.FullName</td>
+                            <td>@doctor.Document</td>
+                            <td>@doctor.Speciality</td>
+                            <td>@doctor.Phone</td>
+                            <td>@doctor.Email</td>
+                            <td>
+                                <span class="badge @(doctor.Status == "Activo" ? "bg-success" : "bg-danger") px-3">
+                                    @doctor.Status
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a asp-controller="Doctor" asp-action="Details" asp-route-id="@doctor.Id"
+                                       class="btn btn-sm btn-outline-info rounded-pill px-3">
+                                        <i class="bi bi-eye me-1"></i> Detalles
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@doctor.Id" asp-controller="Doctor"
+                                       class="btn btn-sm btn-outline-warning rounded-pill px-3">
+                                        <i class="bi bi-pencil-square me-1"></i> Editar
+                                    </a>
+                                    @{
+                                        string estado = doctor.Status == "Activo" ? "Desactivar" : "Activar";
+                                    }
+                                    <a asp-action="Destroy" asp-route-id="@doctor.Id" asp-controller="Doctor"
+                                       class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                        <i class="bi bi-trash me-1"></i> @estado
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

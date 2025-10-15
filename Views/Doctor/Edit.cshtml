@@ -1,0 +1,64 @@
+@model HospSanV.Models.Doctor;
+
+@{
+    ViewData["Title"] = "Editar Doctor";
+}
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card mt-4">
+            <div class="card-body">
+                <h3 class="mb-3">Editar Doctor</h3>
+
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="mb-3">
+                        <label asp-for="Names" class="form-label"></label>
+                        <input asp-for="Names" class="form-control" />
+                        <span asp-validation-for="Names" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="LastNames" class="form-label"></label>
+                        <input asp-for="LastNames" class="form-control" />
+                        <span asp-validation-for="LastNames" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Document" class="form-label"></label>
+                        <input asp-for="Document" class="form-control" />
+                        <span asp-validation-for="Document" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Speciality" class="form-label"></label>
+                        <select asp-for="Speciality" class="form-control">
+                            <option value="">-- Seleccione --</option>
+                            <option value="General">Medicina General</option>
+                            <option value="Cardiología">Cardiología</option>
+                            <option value="Dermatología">Dermatología</option>
+                            <option value="Pediatría">Pediatría</option>
+                        </select>
+                        <span asp-validation-for="Speciality" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Phone" class="form-label"></label>
+                        <input asp-for="Phone" class="form-control" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">Guardar cambios</button>
+                    <a asp-action="Index" class="btn btn-secondary w-100 mt-2">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

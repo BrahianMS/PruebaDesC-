@@ -1,0 +1,85 @@
+## Build results
+bin/
+obj/
+[Ll]og/
+out/
+artifacts/
+
+## User-specific files
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+
+## Rider
+.idea/
+
+## VS Code
+.vscode/
+
+## Mono Auto Generated Files
+mono_crash.*
+
+## ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+## .NET Core Secrets
+secrets.json
+
+## Dotnet CLI
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Entity Framework Migrations
+Migrations/
+
+## NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+*.nuspec
+*.psmdcp
+*.cache
+*.config
+*.dat
+*.pdb
+
+## Environment files
+.env
+.env.*  # e.g. .env.production
+
+## Logs
+*.log
+*.log.*
+
+## Resharper
+*.DotSettings.user
+
+## Visual Studio Cache Files
+.vs/
+.vsconfig
+
+## Tye
+.tye/
+
+## Others
+*.db
+*.sqlite
+*.bak
+*.swp
+*.swo
+*.tmp
+
+# Backup files
+*~
+*.bak
+
+# Mac OS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini

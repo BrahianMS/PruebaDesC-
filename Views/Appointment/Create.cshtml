@@ -1,0 +1,70 @@
+@{
+    ViewData["Title"] = "Crear Cita";
+    var doctors = ViewBag.Doctors as List<HospSanV.Models.Doctor>;
+    var patients = ViewBag.Patients as List<HospSanV.Models.Patient>;
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0"><i class="bi bi-ticket-perforated me-2"></i> Nueva Cita </h4>
+        </div>
+        <div class="card-body p-4">
+
+            @if (TempData["message"] != null)
+            {
+                <div class="alert alert-info">@TempData["message"]</div>
+            }
+
+            @if (!doctors.Any())
+            {
+                <div class="alert alert-warning mb-3">
+                    No hay doctores activos registrados.
+                </div>
+            }
+
+            @if (!patients.Any())
+            {
+                <div class="alert alert-warning mb-3">
+                    No hay pacientes activos registrados. Debes registrar al menos uno antes de hacer una reserva.
+                </div>
+            }
+
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Seleccionar Doctor</label>
+                    <select name="DoctorId" class="form-select rounded-pill" required @(doctors.Any() ? "" : "disabled")>
+                        <option value="">-- Seleccione --</option>
+                        @foreach (var d in doctors)
+                        {
+                            <option value="@d.Id">@d.FullName (Esp: @d.Speciality)</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Seleccionar Paciente</label>
+                    <select name="PatientId" class="form-select rounded-pill" required @(patients.Any() ? "" : "disabled")>
+                        <option value="">-- Seleccione --</option>
+                        @foreach (var p in patients)
+                        {
+                            <option value="@p.Id">@p.Document - @p.FullName</option>
+                        }
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Fecha y hora de salida</label>
+                    <input type="datetime-local" name="DateHour" class="form-control rounded-pill" required />
+                </div>
+                <input type="hidden" name="Status" value="Activa">
+
+                <div class="d-grid">
+                    <button class="btn btn-success rounded-pill" @(doctors.Any() && patients.Any() ? "" : "disabled") type="submit">
+                        <i class="bi bi-check-circle me-2"></i> Agendar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
